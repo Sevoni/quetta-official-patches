@@ -1,0 +1,34 @@
+# ============================================================================
+# NEVER COMMIT: signing keys, keystores, certificates and password notes
+# ============================================================================
+signing/
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+work/
+*.log
+
+# ============================================================================
+# Scratch / analysis output
+# ============================================================================
+jadx-out/
+apktool-out/
+smali-out/
+manifest_dump.txt
+manifest_tree.txt
+resources_dump.txt
+new-pill-mockup.png
+
+# ============================================================================
+# Local build artifacts / binaries
+# ============================================================================
+*.apk
+*.mpp
+*.dex
+*.so
+.kotlin/
