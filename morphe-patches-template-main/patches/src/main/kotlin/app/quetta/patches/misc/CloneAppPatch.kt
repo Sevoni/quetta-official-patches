@@ -72,8 +72,23 @@ val cloneAppPatch = patch(
             children.forEach { yieldAll(it.selfAndDescendants()) }
         }
 
+        var versionCodeBefore: Int? = null
+        var versionCodeAfter: Int? = null
+
         resourceXml("AndroidManifest.xml").use { manifest ->
             manifest.root.setAttribute("package", newPackageName)
+
+            // Bump versionCode for the clone when an existing clone is updated from another patched APK,
+            // and give it a distinct launcher label so it is obvious which icon is the clone next to the
+            // original Quetta (both otherwise share the same name and icon).
+            versionCodeBefore = manifest.root.attribute("android:versionCode")?.toIntOrNull()
+            if (versionCodeBefore != null) {
+                versionCodeAfter = versionCodeBefore!! + 1
+                manifest.root.setAttribute("android:versionCode", versionCodeAfter.toString())
+            }
+            manifest.elements("application").forEach { application ->
+                application.setAttribute("android:label", "Quetta Clone")
+            }
 
             // Custom permissions declared by the app, together with their <uses-permission> entries.
             val usesPermissions = manifest.elements("uses-permission").toList()
@@ -125,7 +140,8 @@ val cloneAppPatch = patch(
         }
 
         logger.info(
-            "Cloned app: package $oldPackageName -> $newPackageName " +
+            "Cloned app: package $oldPackageName -> $newPackageName, label 'Quetta Clone', " +
+                "versionCode $versionCodeBefore -> $versionCodeAfter " +
                 "($renamedPermissions permissions, $renamedPermissionRefs component permission references, " +
                 "$renamedAuthorities authorities, $renamedAffinities task affinities renamed)."
         )

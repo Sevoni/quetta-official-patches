@@ -67,6 +67,7 @@ Target: `net.quetta.browser.official`, version `2.2.8` (versionCode `1560327`), 
 
 ### 6. Clone app
 * Меняет `package` в манифесте на `net.quetta.browser.clone` (настраивается опцией `packageName`, по умолчанию `net.quetta.browser.clone`). Патчер вместе с манифестом переименовывает пакет и в `resources.arsc` (`Package name=net.quetta.browser.clone`).
+* Клон получает имя в лаунчере `Quetta Clone` (чтобы отличать его от оригинала) и `versionCode=1560328` (на 1 больше исходного `1560327`), чтобы Android гарантированно ставил его обновлением поверх предыдущего клона.
 * Вместе с пакетом переименовываются:
   * объявленные приложением разрешения (`permission.*`, `TOS_ACKED`, `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`) и соответствующие `<uses-permission>`;
   * ссылки на эти разрешения в компонентах (`android:permission` у 52 process-сервисов Chromium и т.п.);
@@ -83,7 +84,7 @@ Target: `net.quetta.browser.official`, version `2.2.8` (versionCode `1560327`), 
 * **static**: проект собирается (`gradlew :patches:generatePatchesList :patches:buildAndroid`, `checkAndroidApi`/AnimalSniffer проходит); все патчи компилируются, extension собирается в `extension.mpe`.
 * **packaging**:
   * Morphe Desktop CLI 2.9.0 с `--validate`: `success=true`, `appliedPatches` = все 8, `failedPatches=[]`, `PATCHING/REBUILDING/SIGNING` — success.
-  * Клон: `manifest package = net.quetta.browser.clone`, `resources.arsc Package name = net.quetta.browser.clone`, вхождений `net.quetta.browser.official` в манифесте — 0; все 5 permission-деклараций, 52 ссылки `android:permission`, 12 authorities и taskAffinity переименованы.
+  * Клон: `manifest package = net.quetta.browser.clone`, `versionCode = 1560328`, `application-label = Quetta Clone`, `resources.arsc Package name = net.quetta.browser.clone`, вхождений `net.quetta.browser.official` в манифесте — 0; все 5 permission-деклараций, 52 ссылки `android:permission`, 12 authorities и taskAffinity переименованы.
   * `apksigner verify` — OK (APK Signature Scheme v2), `zipalign -c -P 16 4` — OK, `aapt2 dump badging` — манифест читается.
   * `res/BBG` и `res/gP8` в выходном APK — webp 384×384 и 576×576, все каналы RGBA = 0 (полностью прозрачные).
   * Манифест: `permission.DEBUG` отсутствует; 5 tracker-компонентов удалены; 5 meta-data флагов на месте.
