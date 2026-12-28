@@ -15,11 +15,11 @@ group = "app.quetta"
 patches {
     about {
         name = "Quetta Browser Patches"
-        description = "Morphe patches for Quetta Browser: splash logo removal, tracker/analytics removal, debug info removal and native player gesture improvements"
-        source = "local"
-        author = "quetta-patch"
-        contact = "na"
-        website = "na"
+        description = "Morphe patches for Quetta Browser: splash logo removal, tracker/analytics removal, debug info removal, popup/promo cleanup, native player gesture improvements and app cloning"
+        source = "https://github.com/franticg33k/morphe-patches"
+        author = "franticg33k"
+        contact = "https://github.com/franticg33k/morphe-patches/issues"
+        website = "https://github.com/franticg33k/morphe-patches"
         license = "GPLv3"
     }
 }
