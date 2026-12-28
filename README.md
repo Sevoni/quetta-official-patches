@@ -19,16 +19,16 @@ All patches target the official `net.quetta.browser.official` 2.2.8 build. Use M
 
 ## How to use these patches
 
-Click the button below, or manually add this repo URL to Morphe Manager: https://github.com/xyz-user/xyz-patches
+Click the button below, or manually add this repo URL to Morphe Manager: https://github.com/Sevoni/quetta-official-patches
 
-<a href="https://morphe.software/add-source?github=xyz-user/xyz-patches">
+<a href="https://morphe.software/add-source?github=Sevoni/quetta-official-patches">
   <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
 </a>
 
 ## Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.0](https://github.com/xyz-user/xyz-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**8 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0](https://github.com/Sevoni/quetta-official-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**8 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
