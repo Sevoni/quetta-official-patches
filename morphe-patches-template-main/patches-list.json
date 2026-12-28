@@ -124,7 +124,7 @@
     },
     {
       "name": "Remove default browser promo from menu",
-      "description": "Removes the 'Make Quetta default' promo row (and its divider) from the 3-dot menu next to the address/search bar. The 'Set Quetta As Default Browser' row in Settings is kept.",
+      "description": "Removes the default-browser promo from the 3-dot menu: the 'Set Quetta As Default Browser' banner in Quetta's bottom-sheet menu and the 'Make Quetta default' row in the Chromium-style app menu. The 'Set Quetta As Default Browser' item in Settings is kept.",
       "default": true,
       "category": null,
       "compatiblePackages": [
