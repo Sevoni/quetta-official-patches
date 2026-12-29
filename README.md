@@ -32,7 +32,7 @@ Click the button below, or manually add this repo URL to Morphe Manager: https:/
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**Quetta Browser**](PATCHES.md#quetta-browser-netquettabrowserofficial) | 8 | `2.2.8` | [`net.quetta.browser.official`](https://play.google.com/store/apps/details?id=net.quetta.browser.official) |
+| 1 | [**Quetta Browser**](PATCHES.md#quetta-browser-netquettabrowserofficial) | 8 | `2.2.8` | [`net.quetta.browser.official`](https://www.quetta.net/products/android) |
 <!-- PATCHES_END -->
 
 ## Building locally
