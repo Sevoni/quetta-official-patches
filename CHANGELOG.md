@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/Sevoni/quetta-official-patches/compare/v1.0.0...v1.0.1) (2026-12-29)
+
+### 🐛 Bug Fixes
+
+* **ci:** require signing key and verify MorpheSig1 before release ([f3c17ca](https://github.com/Sevoni/quetta-official-patches/commit/f3c17cae8fc5b724c25c4613eb06f55ac1016549))
+* **ci:** run buildAndroid so release bundle is signed ([95e1d59](https://github.com/Sevoni/quetta-official-patches/commit/95e1d59da05d7c7df1affd50cf6155e2a9e0892a))
+
 ## 1.0.0 (2026-12-28)
 
 ### ✨ New Features
