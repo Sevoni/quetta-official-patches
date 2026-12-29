@@ -37,6 +37,17 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      # Without the signing key the Gradle plugin silently builds an unsigned
+      # bundle, which Morphe Manager refuses to add. Fail before publishing.
+      - name: Require signing key
+        env:
+          MORPHE_SIGNING_KEY: ${{ secrets.MORPHE_SIGNING_KEY }}
+        run: |
+          if [ -z "$(printf '%s' "$MORPHE_SIGNING_KEY" | tr -d '[:space:]')" ]; then
+            echo "::error::Repository secret MORPHE_SIGNING_KEY is missing or empty. Refusing to publish an unsigned patches bundle."
+            exit 1
+          fi
+
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
       - name: Release
